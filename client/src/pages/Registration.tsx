@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/compone
 import puttingImg from "@assets/Golfer_focused_on_the_perfect_putt_1773071637027.png";
 
 const FORMSPREE_URL = "https://formspree.io/f/xkokjkae";
-const ZEFFY_URL = "https://www.zeffy.com/en-US/ticketing/annual-golf-outing-21";
+const ZEFFY_URL = "https://www.zeffy.com/en-US/ticketing/annual-golf-outing--2027-2";
 
 const US_STATES = [
   "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA",
@@ -139,8 +139,10 @@ export default function Registration() {
         if (!m.phone.trim()) e[`team_${i}_phone`] = "Phone required";
       });
     }
-    if (form.entryType === "banquet" && parseInt(form.banquetTickets) < 1) {
-      e.banquetTickets = "Please select at least 1 ticket";
+    const tickets = Number(form.banquetTickets);
+    const minimumTickets = form.entryType === "banquet" ? 1 : 0;
+    if (!Number.isSafeInteger(tickets) || tickets < minimumTickets) {
+      e.banquetTickets = `Please enter a whole number of tickets (${minimumTickets} or more)`;
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -459,20 +461,12 @@ export default function Registration() {
                           <p className="text-xs text-[#0d1f0f]/60 font-body mb-3">$45 per ticket — for non-golfers attending the evening banquet</p>
                           <div className="flex items-center gap-3">
                             <Label htmlFor="banquet-tickets" className="text-[#0d1f0f]/70 text-sm font-body whitespace-nowrap">Number of tickets:</Label>
-                            <Select value={form.banquetTickets} onValueChange={v => set("banquetTickets", v)}>
-                              <SelectTrigger id="banquet-tickets" data-testid="select-banquet-tickets" className="w-24 bg-white h-10">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {[0,1,2,3,4,5,6,7,8,9,10].map(n => (
-                                  <SelectItem key={n} value={String(n)}>{n}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
+                            <Input id="banquet-tickets" data-testid="input-banquet-tickets" type="number" min={0} step={1} inputMode="numeric" value={form.banquetTickets} onChange={e => set("banquetTickets", e.target.value)} className="w-24 bg-white h-10" />
                             {parseInt(form.banquetTickets) > 0 && (
                               <span className="text-sm font-body text-[#1a6b3a] font-bold">= ${(parseInt(form.banquetTickets) * 45).toFixed(2)}</span>
                             )}
                           </div>
+                          <FieldError msg={errors.banquetTickets} />
                         </div>
                       </div>
                     )}
@@ -484,17 +478,8 @@ export default function Registration() {
                           <p className="text-xs text-[#0d1f0f]/60 font-body mb-3">$45 per ticket</p>
                           <div className="flex items-center gap-3">
                             <Label htmlFor="banquet-tickets-only" className="text-[#0d1f0f]/70 text-sm font-body whitespace-nowrap">Tickets needed:</Label>
-                            <Select value={form.banquetTickets} onValueChange={v => set("banquetTickets", v)}>
-                              <SelectTrigger id="banquet-tickets-only" data-testid="select-banquet-tickets-only" className="w-24 bg-white h-10">
-                                <SelectValue />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {[1,2,3,4,5,6,7,8,9,10].map(n => (
-                                  <SelectItem key={n} value={String(n)}>{n}</SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <span className="text-sm font-body text-[#1a6b3a] font-bold">= ${(parseInt(form.banquetTickets || "1") * 45).toFixed(2)}</span>
+                            <Input id="banquet-tickets-only" data-testid="input-banquet-tickets-only" type="number" min={1} step={1} inputMode="numeric" value={form.banquetTickets} onChange={e => set("banquetTickets", e.target.value)} className="w-24 bg-white h-10" />
+                            <span className="text-sm font-body text-[#1a6b3a] font-bold">= ${(parseInt(form.banquetTickets || "0") * 45).toFixed(2)}</span>
                           </div>
                           <FieldError msg={errors.banquetTickets} />
                         </div>
