@@ -98,9 +98,7 @@ export default function Home() {
                 transition={{ delay: 0.2 }}
                 className="inline-block px-5 py-2 rounded-full bg-[#c9973a]/20 text-[#c9973a] border border-[#c9973a]/30 text-xs font-athletic tracking-[0.3em] uppercase mb-6 md:mb-8"
                 data-testid="badge-established"
-              >
-                Est. 2010
-              </motion.span>
+              >Est. 2007</motion.span>
               <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-[9rem] font-display font-black text-[#f5f0e8] mb-1 leading-[0.85] uppercase tracking-tight">
                 Jack<br />Pitts
               </h1>
@@ -158,7 +156,6 @@ export default function Home() {
           </div>
         </motion.div>
       </section>
-
       <section className="py-16 md:py-24 lg:py-32 bg-[#f5f0e8] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 lg:gap-24 items-center">
@@ -217,7 +214,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-10 md:py-16 lg:py-20 bg-[#1a6b3a] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"40\" height=\"40\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\" fill-rule=\"evenodd\"%3E%3Cpath d=\"M0 40L40 0H20L0 20M40 40V20L20 40\"/%3E%3C/g%3E%3C/svg%3E')" }} />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -250,7 +246,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 lg:py-32 bg-[#f5f0e8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -297,7 +292,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 lg:py-32 bg-[#1a6b3a] relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{ backgroundImage: "url('data:image/svg+xml,%3Csvg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cpath d=\"M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3z\" fill=\"%23ffffff\" fill-opacity=\"1\" fill-rule=\"evenodd\"/%3E%3C/svg%3E')" }} />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -360,7 +354,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <section className="py-16 md:py-24 lg:py-32 bg-[#f5f0e8] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/3 h-full bg-[#1a6b3a]/5 -skew-x-12 translate-x-1/2" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
